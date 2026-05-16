@@ -1,20 +1,20 @@
-# 1. Base image set kar rahe hain (Python ka chota version)
+# Use an official lightweight Python runtime as a parent image
 FROM python:3.9-slim
 
-# 2. Container ke andar ek folder bana rahe hain jahan code rahega
+# Set the working directory inside the container
 WORKDIR /app
 
-# 3. requirements.txt ko pehle andar copy kar rahe hain
+# Copy the dependencies file into the container
 COPY requirements.txt .
 
-# 4. Flask ko install kar rahe hain container ke andar
+# Install packages specified in requirements.txt without caching download files
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 5. Apni app.py file ko container ke andar copy kar rahe hain
+# Copy the application code into the container
 COPY app.py .
 
-# 6. Container ko batana ki app port 5000 par chalegi
+# Make port 5000 available to the network outside this container
 EXPOSE 5000
 
-# 7. App ko chalane ki final command
+# Run the application when the container launches
 CMD ["python", "app.py"]
